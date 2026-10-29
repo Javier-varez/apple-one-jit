@@ -30,6 +30,8 @@ fn build_woz_monitor() {
 }
 
 fn main() {
+    println!("cargo:rerun-if-env-changed=LLVM_MOS");
+
     if std::env::var("LLVM_MOS").is_err() {
         println!("cargo:warning=LLVM_MOS environment variable is not set, skipping test programs and woz monitor builds");
         return;
